@@ -2,6 +2,7 @@ import { createClient } from "@/utils/supabase/server";
 import { Plus } from "lucide-react";
 import { cookies } from "next/headers";
 import Link from "next/link";
+import ProductCard from "@/component/productCard";
 
 export default async function ProductsPage() {
   const cookieStore = await cookies();
@@ -24,12 +25,11 @@ export default async function ProductsPage() {
 
   return (
     <main className="min-h-screen bg-gray-50 dark:bg-gray-950 p-8">
-
       <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
         Products
       </h1>
       <div className="flex fustify-between item-center">
-        <Link className="bg-green-500 flex gap-2 p-4 rounded-md " href="/admin">
+        <Link className="bg-green-500 flex gap-2 p-4 rounded-xl " href="/admin">
 
           <Plus />
           Add new product</Link>
@@ -41,26 +41,7 @@ export default async function ProductsPage() {
             .getPublicUrl(product.image_path);
 
           return (
-            <div
-              key={product.id}
-              className="group rounded-2xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-xl dark:hover:shadow-black/40 transition-all duration-200"
-            >
-              <div className="overflow-hidden bg-gray-100 dark:bg-gray-800">
-                <img
-                  src={imgData.publicUrl}
-                  alt={product.title}
-                  className="w-full h-52 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-              </div>
-              <div className="p-4">
-                <h2 className="font-semibold text-gray-900 dark:text-white truncate">
-                  {product.title}
-                </h2>
-                <p className="text-emerald-600 dark:text-emerald-400 font-bold mt-1">
-                  ${Number(product.price).toFixed(2)}
-                </p>
-              </div>
-            </div>
+            <ProductCard id={product.id} title={product.title} price={product.price} image_url={imgData.publicUrl} />
           );
         })}
       </div>
