@@ -26,6 +26,14 @@ export default function ProductForm({
         if (editingProduct) {
             setTitle(editingProduct.title);
             setPrice(editingProduct.price.toString());
+            if (editingProduct.image_path) {
+                const { data } = supabase.storage
+                    .from("product-images")
+                    .getPublicUrl(editingProduct.image_path);
+                setPreview(data.publicUrl);
+            } else {
+                setPreview(null);
+            }
         } else {
             resetForm();
         }

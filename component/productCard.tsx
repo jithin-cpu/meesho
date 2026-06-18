@@ -1,3 +1,7 @@
+"use client";
+import { useCart } from "@/contexts/CartContext";
+import { Product } from "@/contexts/CartContext";
+
 interface ProductCardProps {
     id: number;
     title: string;
@@ -7,6 +11,13 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ id, title, price, image_url }: ProductCardProps) {
+    const { addToCart } = useCart();
+    const thisproduct: Product = {
+        id: id,
+        title: title,
+        price: price,
+        image_path: image_url
+    }
     return (
         <div
             key={id}
@@ -27,6 +38,9 @@ export default function ProductCard({ id, title, price, image_url }: ProductCard
                     ${Number(price).toFixed(2)}
                 </p>
             </div>
+            <button onClick={() => addToCart(thisproduct)}>
+                Add to cart
+            </button>
         </div>
     )
 }
